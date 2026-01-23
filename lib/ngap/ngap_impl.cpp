@@ -481,6 +481,8 @@ void ngap_impl::handle_initial_context_setup_request(const asn1::ngap::init_cont
   }
 
   // Store serving PLMN.
+  // Jasmine: added next line
+//   init_ctxt_setup_req.guami.plmn = plmn_identity::test_value();
   ue_ctxt.serving_guami = init_ctxt_setup_req.guami;
 
   // Store UE Aggregate Maximum Bitrate if it is set.
@@ -558,6 +560,7 @@ void ngap_impl::handle_pdu_session_resource_setup_request(const asn1::ngap::pdu_
   // Convert to common type.
   cu_cp_pdu_session_resource_setup_request msg;
   msg.ue_index     = ue_ctxt.ue_ids.ue_index;
+//   ue_ctxt.serving_guami.plmn = plmn_identity::test_value();
   msg.serving_plmn = ue_ctxt.serving_guami.plmn;
   if (!fill_cu_cp_pdu_session_resource_setup_request(msg, request->pdu_session_res_setup_list_su_req)) {
     ue_ctxt.logger.log_warning("Conversion of PDUSessionResourceSetupRequest failed");

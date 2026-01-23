@@ -177,7 +177,7 @@ bool ue_manager::set_plmn(ue_index_t ue_index, const plmn_identity& plmn)
         "ue={}: CU-CP UE creation Failed. Cause: UE connections for PLMN {} are currently not allowed", ue_index, plmn);
     return false;
   }
-
+  // Jasmine: here question mark??
   ues.at(ue_index).get_ue_context().plmn = plmn;
   logger.debug("ue={}: Set PLMN to {}", ue_index, plmn);
   return true;
