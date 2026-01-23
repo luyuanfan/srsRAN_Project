@@ -19,7 +19,7 @@
  * and at http://www.gnu.org/licenses/.
  *
  */
-
+// Jasmine: mark
 #pragma once
 
 #include "srsran/adt/expected.h"
@@ -173,7 +173,9 @@ class plmn_identity
 
 public:
   /// Test value for PLMN identity "00101".
-  static constexpr plmn_identity test_value() { return plmn_identity{0xf110}; }
+  // static constexpr plmn_identity test_value() { return plmn_identity{0xf110}; }
+  // Jasmine: changed it
+  static constexpr plmn_identity test_value() { return plmn_identity{0xf079}; }
 
   plmn_identity() = delete;
   plmn_identity(mobile_country_code mcc, mobile_network_code mnc) : plmn_identity(mcc.to_bcd(), mnc.to_bcd()) {}
