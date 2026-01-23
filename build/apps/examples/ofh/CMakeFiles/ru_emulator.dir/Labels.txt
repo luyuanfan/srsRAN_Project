@@ -1,8 +1,0 @@
-# Directory labels
- ofh
-# Source files and their labels
-/srsRAN_Project/apps/examples/ofh/ru_emulator_cli11_schema.cpp
-/srsRAN_Project/apps/examples/ofh/ru_emulator.cpp
-/srsRAN_Project/apps/examples/ofh/ru_emulator_rx_window_checker.cpp
-/srsRAN_Project/apps/examples/ofh/ru_emulator_socket_transceiver.cpp
-/srsRAN_Project/apps/examples/ofh/ru_emulator_timing_notifier.cpp

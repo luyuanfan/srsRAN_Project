@@ -1,6 +1,0 @@
-# Directory labels
- phy
-# Source files and their labels
-/srsRAN_Project/apps/examples/phy/radio_ssb.cpp
-/srsRAN_Project/apps/examples/phy/lower_phy_example_factory.cpp
-/srsRAN_Project/apps/examples/phy/upper_phy_ssb_example.cpp
