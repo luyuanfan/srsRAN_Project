@@ -349,7 +349,7 @@ make_asn1_plmn_id_info(const plmn_identity& plmn, const tac_t& tac, const nr_cel
   asn1_plmn_info.cell_reserved_for_oper.value = plmn_id_info_s::cell_reserved_for_oper_opts::not_reserved;
   return asn1_plmn_info;
 }
-
+// [[MARK]]
 static asn1::rrc_nr::sib1_s make_asn1_rrc_cell_sib1(const du_cell_config& du_cfg)
 {
   using namespace asn1::rrc_nr;
@@ -362,7 +362,11 @@ static asn1::rrc_nr::sib1_s make_asn1_rrc_cell_sib1(const du_cell_config& du_cfg
   sib1.cell_sel_info.q_qual_min         = du_cfg.cell_sel_info.q_qual_min.value();
 
   auto& asn1_plmn_id_info_list = sib1.cell_access_related_info.plmn_id_info_list;
-  asn1_plmn_id_info_list.push_back(make_asn1_plmn_id_info(du_cfg.nr_cgi.plmn_id, du_cfg.tac, du_cfg.nr_cgi.nci));
+  // [[MARK]] added ***
+  plmn_identity fake_plmn = plmn_identity::parse("99970").value();
+  asn1_plmn_id_info_list.push_back(make_asn1_plmn_id_info(fake_plmn, du_cfg.tac, du_cfg.nr_cgi.nci));
+  // asn1_plmn_id_info_list.push_back(make_asn1_plmn_id_info(du_cfg.nr_cgi.plmn_id, du_cfg.tac, du_cfg.nr_cgi.nci));
+  // ***
   for (auto& add_plmn : du_cfg.cell_acc_rel_info.additional_plmns) {
     asn1_plmn_id_info_list[0].plmn_id_list.push_back(make_asn1_plmn_id(add_plmn));
   }
