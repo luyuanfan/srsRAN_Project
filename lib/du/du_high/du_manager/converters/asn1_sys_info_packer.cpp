@@ -363,7 +363,7 @@ static asn1::rrc_nr::sib1_s make_asn1_rrc_cell_sib1(const du_cell_config& du_cfg
 
   auto& asn1_plmn_id_info_list = sib1.cell_access_related_info.plmn_id_info_list;
   // [[MARK]] added ***
-  plmn_identity fake_plmn = plmn_identity::parse("99970").value();
+  plmn_identity fake_plmn = plmn_identity::parse("99980").value();
   asn1_plmn_id_info_list.push_back(make_asn1_plmn_id_info(fake_plmn, du_cfg.tac, du_cfg.nr_cgi.nci));
   // asn1_plmn_id_info_list.push_back(make_asn1_plmn_id_info(du_cfg.nr_cgi.plmn_id, du_cfg.tac, du_cfg.nr_cgi.nci));
   // ***
